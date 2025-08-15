@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Wallet- Trust wallet</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f7f7f7;
+        }
+
+        .header {
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .header .close {
+            position: absolute;
+            left: 15px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            background: #fff;
+            padding: 10px 15px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .network-select {
+            margin: 10px 15px;
+            background: #eee;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .section-title {
+            margin: 20px 15px 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .crypto-item {
+            background: #fff;
+            margin: 8px 15px;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .crypto-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .crypto-info img {
+            width: 50px;
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .crypto-text {
+            font-size: 14px;
+        }
+
+        .crypto-text strong {
+            display: block;
+            font-weight: 600;
+        }
+
+        .crypto-text small {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            margin-top: 2px;
+            display: inline-block;
+        }
+
+        .crypto-address {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icons span {
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        .icons span:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="./dashboard.html"><span class="close">✕</span></a>
+        Receive
+    </div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search" />
+    </div>
+
+    <div class="network-select">All Networks ▼</div>
+
+    <div class="section-title">Popular</div>
+
+    <!-- CRYPTO ROW -->
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./Bitcoin-Logo.png" alt="BTC">
+            <div class="crypto-text">
+                <strong>BTC</strong>
+                <small>Bitcoin</small>
+                <div class="crypto-address">2086gv3jq...0wy2iy2yx</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <!-- REPEAT FOR MORE CRYPTOS -->
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./ethereum-1-removebg-preview.png" alt="ETH">
+            <div class="crypto-text">
+                <strong>ETH</strong>
+                <small>Ethereum</small>
+                <div class="crypto-address">0x3A567...66F4E9B</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./Solana_logo.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>SOL</strong>
+                <small>Solana</small>
+                <div class="crypto-address">6FEtS9Z...LDL6hPp</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./usdc.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>USDC</strong>
+                <small>Ethereum</small>
+                <div class="crypto-address">629892yfiZ...L209dss9Pp</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./bnb-removebg-preview.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>BNB</strong>
+                <small>BNB Smart Chain</small>
+                <div class="crypto-address">ugi2ui2uZ...98967tiysif</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./ethereum-1-removebg-preview.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>WETH</strong>
+                <small>Ethereum</small>
+                <div class="crypto-address">2ou9su9dj...989d7g9ydd</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./trust-wallet-token-removebg-preview.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>TWT</strong>
+                <small>BNB Smart Chain</small>
+                <div class="crypto-address">989gs9fi3...kjaiy87kjw</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./doge.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>DOGE</strong>
+                <small>Dogecoin</small>
+                <div class="crypto-address">38heEtS9Z...07376hPp</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./pol-removebg-preview.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>POL</strong>
+                <small>Polygon</small>
+                <div class="crypto-address">9897tyg3vv...kjbs87877</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <div class="crypto-item">
+        <div class="crypto-info">
+            <img src="./bnb-removebg-preview.png" style="width: 35px; margin-left: 0.5rem" alt="SOL">
+            <div class="crypto-text">
+                <strong>BUSD</strong>
+                <small>BNB</small>
+                <div class="crypto-address">989ugdyviyv...iusb9797sh</div>
+            </div>
+        </div>
+        <div class="icons">
+            <span><i class="fa-solid fa-barcode"></i></span>
+            <span><i class="fa-solid fa-copy"></i></span>
+        </div>
+    </div>
+
+    <!-- You can continue adding others like TWT, BNB, USDT, USDC, etc. -->
+
+</body>
+
+</html>

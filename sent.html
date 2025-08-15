@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Wallet- Trust wallet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #f2f4f7, #d9e0ec);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      padding: 40px 25px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .icon {
+      margin-bottom: 25px;
+    }
+
+    .icon img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #d32f2f;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .user-info {
+      background: #f9f9f9;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #0046ff;
+      color: white;
+      padding: 14px 60px;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 25px;
+      box-shadow: 0 4px 12px rgba(0, 70, 255, 0.3);
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #0033cc;
+      transform: scale(1.02);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="icon">
+      <img src="./crosss.png" alt="Error Icon">
+    </div>
+    <h2>Transaction Failed</h2>
+    <p>We were unable to process your transaction due to bank verification issues or network error.</p>
+    <p>Please double-check your details and try again.</p>
+
+    <div class="user-info" id="bankDetails">
+      <!-- Filled by JavaScript -->
+    </div>
+
+    <a href="./index.html" class="btn">Try Again</a>
+  </div>
+
+  <script>
+    const name = sessionStorage.getItem("accountName");
+    const number = sessionStorage.getItem("accountNumber");
+    const bank = sessionStorage.getItem("bankName");
+
+    const infoBox = document.getElementById("bankDetails");
+
+    if (name && number && bank) {
+      infoBox.innerHTML = `
+        <strong>Account Name:</strong> ${name}<br>
+        <strong>Account Number:</strong> ${number}<br>
+        <strong>Bank:</strong> ${bank}
+      `;
+    }
+  </script>
+</body>
+</html>

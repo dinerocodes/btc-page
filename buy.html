@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crypto Wallet- Trust wallet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    .top-bar {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .top-bar span {
+      color: #1a73e8;
+      cursor: pointer;
+    }
+
+    .center {
+      text-align: center;
+      margin: 60px 0 10px;
+    }
+
+    .amount-input {
+      border: none;
+      background: transparent;
+      font-size: 32px;
+      text-align: center;
+      width: 100%;
+      outline: none;
+    }
+
+    .amount-input::placeholder {
+      color: #999;
+    }
+
+    .center p {
+      color: red;
+      font-size: 14px;
+      margin: 8px 0 0;
+    }
+
+    .select-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      background-color: #fff;
+      outline: none;
+    }
+
+    .buy-btn {
+      width: 80%;
+      margin: 30px auto;
+      display: block;
+      padding: 15px;
+      background-color: #cfc9ff;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      text-align: center;
+      cursor: not-allowed;
+    }
+
+    .buy-btn.active {
+      background-color: #7f5df4;
+      cursor: pointer;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 20px;
+      background: #e8e8e8;
+    }
+
+    .key {
+      background: #fff;
+      padding: 15px;
+      font-size: 20px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      user-select: none;
+    }
+
+    .key:last-child {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="./dashboard.html" style="text-decoration: none;"><span>Done</span></a>
+    <div>Buy Crypto</div>
+    <span style="color: #999; font-size: 14px;">USD</span>
+  </div>
+
+  <div class="center" style="margin-top: 5rem;">
+    <input id="usdtAmount" class="amount-input" placeholder="0 USDT" readonly />
+    <p>Not available</p>
+  </div>
+
+  <div class="select-wrapper">
+    <select id="coinSelect" style="width: 50%;">
+      <option value="">Select Coin</option>
+      <option value="USDT">USDT</option>
+      <option value="BTC">Bitcoin (BTC)</option>
+      <option value="ETH">Ethereum (ETH)</option>
+      <option value="BNB">BNB</option>
+      <option value="SOL">Solana (SOL)</option>
+      <option value="MATIC">Polygon (MATIC)</option>
+      <option value="XRP">Ripple (XRP)</option>
+    </select>
+  </div>
+
+  <button class="buy-btn" id="buyBtn" disabled style="margin-top: 11rem;">Buy</button>
+
+  <div class="keypad" style="font-weight: 700;">
+    <div class="key" onclick="appendValue('1')">1</div>
+    <div class="key" onclick="appendValue('2')">2<br><small>ABC</small></div>
+    <div class="key" onclick="appendValue('3')">3<br><small>DEF</small></div>
+    <div class="key" onclick="appendValue('4')">4<br><small>GHI</small></div>
+    <div class="key" onclick="appendValue('5')">5<br><small>JKL</small></div>
+    <div class="key" onclick="appendValue('6')">6<br><small>MNO</small></div>
+    <div class="key" onclick="appendValue('7')">7<br><small>PQRS</small></div>
+    <div class="key" onclick="appendValue('8')">8<br><small>TUV</small></div>
+    <div class="key" onclick="appendValue('9')">9<br><small>WXYZ</small></div>
+    <div class="key" onclick="appendValue('.')">.</div>
+    <div class="key" onclick="appendValue('0')">0</div>
+    <div class="key" onclick="deleteLast()">⌫</div>
+  </div>
+
+  <script>
+    const input = document.getElementById('usdtAmount');
+    const buyBtn = document.getElementById('buyBtn');
+    const coinSelect = document.getElementById('coinSelect');
+
+    function appendValue(val) {
+      if (val === '.' && input.value.includes('.')) return;
+      input.value += val;
+      checkForm();
+    }
+
+    function deleteLast() {
+      input.value = input.value.slice(0, -1);
+      checkForm();
+    }
+
+    function checkForm() {
+      const amount = parseFloat(input.value);
+      const coin = coinSelect.value;
+
+      if (!isNaN(amount) && amount > 0 && coin !== "") {
+        buyBtn.disabled = false;
+        buyBtn.classList.add('active');
+      } else {
+        buyBtn.disabled = true;
+        buyBtn.classList.remove('active');
+      }
+    }
+
+    coinSelect.addEventListener('change', checkForm);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crypto Wallet- Trust wallet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 410px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 80px;
+    }
+
+    h2 {
+      font-size: 25px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .checkbox-wrapper-46 {
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .checkbox-wrapper-46 label {
+      font-size: 13px;
+      color: #333;
+    }
+
+    .button {
+      margin-top: 100px;
+    }
+
+    .button button {
+      width: 100%;
+      padding: 14px;
+      background-color: #c5b4f7;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .button button:hover {
+      background-color: #b0a1e0;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="./tw.png" alt="Trust Logo" class="logo">
+    <h2>Withdrawal Process</h2>
+    <p>Fill in your account details</p>
+
+    <input placeholder="Account Name" type="text" id="accountName" class="input" required>
+    <input placeholder="Account Number" type="text" id="accountNumber" class="input" required>
+
+    <select id="card-type" name="cardName" class="input" required>
+      <option value="USD">Select bank</option>
+      <option>BENDIGO BANK</option>
+      <option>ING BANK</option>
+      <option>WESTPAC BANK</option>
+      <option>ALLY BANK</option>
+      <option>COMMONWEALTH BANK</option>
+      <option>BANKPROV BANK</option>
+      <option>REVOLUT BANK</option>
+      <option>JPMORGAN CHASE BANK</option>
+      <option>SIMPLE BANK</option>
+      <option>MONZO BANK</option>
+    </select>
+
+    <div class="checkbox-wrapper-46">
+      <input type="checkbox" id="cbx-46" class="inp-cbx" />
+      <label for="cbx-46" class="cbx">
+        <span>
+          <svg viewBox="0 0 12 10" height="10px" width="12px">
+            <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+          </svg>
+        </span>
+        <span>Agree with terms & conditions</span>
+      </label>
+    </div>
+
+    <div class="button">
+      <button id="withdrawBtn">
+        <span class="btn-txt">Withdraw Coin</span>
+      </button>
+    </div>
+
+    <div class="error-message" id="errorMsg"></div>
+  </div>
+
+  <script>
+    document.getElementById('withdrawBtn').addEventListener('click', function () {
+      const name = document.getElementById("accountName").value.trim();
+      const number = document.getElementById("accountNumber").value.trim();
+      const bank = document.getElementById("card-type").value;
+      const checkbox = document.getElementById("cbx-46").checked;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (!name || !number || bank === "USD" || !checkbox) {
+        errorMsg.textContent = "Please complete all fields and agree to the terms.";
+        return;
+      }
+
+      sessionStorage.setItem("accountName", name);
+      sessionStorage.setItem("accountNumber", number);
+      sessionStorage.setItem("bankName", bank);
+
+      window.location.href = "./sent.html";
+    });
+  </script>
+</body>
+</html>
